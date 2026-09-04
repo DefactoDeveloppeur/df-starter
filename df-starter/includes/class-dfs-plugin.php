@@ -13,6 +13,7 @@ final class DFS_Plugin
         'core/class-dfs-admin-cleanup.php'         => 'DFS_Admin_Cleanup',
         'core/class-dfs-comment-blocker.php'       => 'DFS_Comment_Blocker',
         'core/class-dfs-svg-support.php'           => 'DFS_Svg_Support',
+        'core/class-dfs-viewport-meta.php'         => 'DFS_Viewport_Meta',
         'core/class-dfs-updater.php'               => 'DFS_Updater',
         'core/class-dfs-capabilities-shortcode.php' => 'DFS_Capabilities_Shortcode',
         'core/class-dfs-google-reviews.php'        => 'DFS_Google_Reviews',
