@@ -395,3 +395,100 @@ body {
     padding: 30px;
     color: #6b7280;
 }
+
+/* ----- Accordéon des notices d'extensions (DFS_Notices_Accordion) ----- */
+.dfs-notices-accordion {
+    margin: 15px 0 2px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #72aee6;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.dfs-notices-accordion--warning {
+    border-left-color: #dba617;
+}
+
+.dfs-notices-accordion--error {
+    border-left-color: #d63638;
+}
+
+.dfs-notices-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1d2327;
+    user-select: none;
+}
+
+.dfs-notices-summary::-webkit-details-marker {
+    display: none;
+}
+
+.dfs-notices-summary:hover {
+    background: #f6f7f7;
+}
+
+.dfs-notices-summary:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: -2px;
+}
+
+.dfs-notices-icon {
+    color: #787c82;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.dfs-notices-badge {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #72aee6;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.dfs-notices-accordion--warning .dfs-notices-badge {
+    background: #dba617;
+}
+
+.dfs-notices-accordion--error .dfs-notices-badge {
+    background: #d63638;
+}
+
+.dfs-notices-meta {
+    font-size: 12px;
+    font-weight: 400;
+    color: #646970;
+}
+
+.dfs-notices-chevron {
+    margin-left: auto;
+    color: #787c82;
+    transition: transform 0.15s ease;
+}
+
+.dfs-notices-accordion[open] .dfs-notices-chevron {
+    transform: rotate(180deg);
+}
+
+.dfs-notices-body {
+    padding: 12px 12px 2px;
+    border-top: 1px solid #dcdcde;
+}
+
+#wpbody-content .dfs-notices-body > .notice,
+#wpbody-content .dfs-notices-body > div.updated,
+#wpbody-content .dfs-notices-body > div.error {
+    margin: 0 0 10px;
+}

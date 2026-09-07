@@ -17,7 +17,7 @@ $active = isset($_GET['updated']);
         </div>
 
         <?php if ($active) : ?>
-            <div class="notice notice-success is-dismissible">
+            <div class="notice notice-success is-dismissible dfs-notice">
                 <p><?php esc_html_e('Accès mis à jour.', 'df-starter'); ?></p>
             </div>
         <?php endif; ?>

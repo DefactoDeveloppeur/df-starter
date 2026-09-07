@@ -27,7 +27,7 @@ class DFS_Noindex_Alert
     {
         $settings_url = admin_url('options-reading.php');
         ?>
-        <div class="notice notice-warning noindex-warning">
+        <div class="notice notice-warning noindex-warning dfs-notice">
             <p>
                 <strong>⚠️ Attention :</strong>
                 Votre site est configuré pour <strong>décourager les moteurs de recherche</strong> (noindex).
