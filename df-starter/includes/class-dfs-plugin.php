@@ -19,6 +19,7 @@ final class DFS_Plugin
         'core/class-dfs-google-reviews.php'        => 'DFS_Google_Reviews',
         'core/class-dfs-noindex-alert.php'         => 'DFS_Noindex_Alert',
         'core/class-dfs-notices-accordion.php'     => 'DFS_Notices_Accordion',
+        'core/class-dfs-htaccess-cache.php'        => 'DFS_Htaccess_Cache',
         'core/class-dfs-assets.php'                => 'DFS_Assets',
         'admin/class-dfs-settings-page.php'        => 'DFS_Settings_Page',
         'admin/class-dfs-login-customizer.php'     => 'DFS_Login_Customizer',

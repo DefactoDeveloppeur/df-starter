@@ -23,3 +23,5 @@ require_once DFS_PATH . 'includes/class-dfs-plugin.php';
 DFS_Plugin::instance()->run();
 
 register_activation_hook(__FILE__, ['DFS_Roles', 'add_client_df_role']);
+register_activation_hook(__FILE__, ['DFS_Htaccess_Cache', 'on_activation']);
+register_deactivation_hook(__FILE__, ['DFS_Htaccess_Cache', 'on_deactivation']);
