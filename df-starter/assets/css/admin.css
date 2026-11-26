@@ -492,3 +492,255 @@ body {
 #wpbody-content .dfs-notices-body > div.error {
     margin: 0 0 10px;
 }
+
+/* ----- Journal d'activité (DFS_Activity_Log_Page) ----- */
+.dfs-log-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.dfs-log-stat {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dfs-log-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e1e1e;
+    font-variant-numeric: tabular-nums;
+}
+
+.dfs-log-stat-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.dfs-log-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.dfs-log-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.dfs-log-filters select,
+.dfs-log-filters input[type="date"] {
+    min-width: 170px;
+    min-height: 34px;
+    border-color: #d1d5db;
+    border-radius: 6px;
+}
+
+.dfs-log-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.dfs-log-card .dfs-cap-group-title {
+    flex-wrap: wrap;
+}
+
+.dfs-log-export {
+    margin-left: auto;
+}
+
+.dfs-log-export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.dfs-log-export-btn:hover,
+.dfs-log-export-btn:focus-visible {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.dfs-log-export-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.dfs-log-table td {
+    vertical-align: top;
+    font-size: 0.85rem;
+}
+
+.dfs-log-table tbody tr:not(.dfs-log-day) {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.dfs-log-table tbody tr.dfs-log-day:hover {
+    background: transparent;
+}
+
+.dfs-log-day td {
+    padding-top: 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ff6600;
+    background: #fffaf6;
+    border-bottom: 1px solid #fde5d3;
+}
+
+.dfs-log-col-time {
+    width: 60px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: #4b5563;
+}
+
+.dfs-log-col-user {
+    width: 170px;
+}
+
+.dfs-log-col-user a {
+    font-weight: 600;
+}
+
+.dfs-log-col-user .dfs-log-muted {
+    display: block;
+}
+
+.dfs-log-col-action {
+    width: 190px;
+}
+
+.dfs-log-col-ip {
+    width: 120px;
+}
+
+.dfs-log-muted {
+    color: #9ca3af;
+    font-size: 0.78rem;
+}
+
+.dfs-log-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.dfs-log-badge--success { background: #d1fae5; color: #047857; }
+.dfs-log-badge--info    { background: #e0edff; color: #1d4ed8; }
+.dfs-log-badge--warning { background: #fef3c7; color: #b45309; }
+.dfs-log-badge--danger  { background: #fee2e2; color: #b91c1c; }
+.dfs-log-badge--muted   { background: #f3f4f6; color: #4b5563; }
+
+.dfs-log-repeat {
+    margin-left: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: help;
+}
+
+.dfs-log-details {
+    color: #4b5563;
+}
+
+.dfs-log-details del {
+    color: #b91c1c;
+}
+
+.dfs-log-details ins {
+    text-decoration: none;
+    color: #047857;
+}
+
+.dfs-log-empty {
+    padding: 30px 20px;
+    color: #6b7280;
+    text-align: center;
+}
+
+.dfs-log-pagination {
+    padding: 14px 20px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.dfs-log-pagination .page-numbers {
+    display: inline-block;
+    min-width: 32px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #4b5563;
+    background: #f3f4f6;
+}
+
+.dfs-log-pagination .page-numbers.current {
+    background: #ff6600;
+    color: #fff;
+}
+
+.dfs-log-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.dfs-log-settings-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    flex: 1 1 400px;
+}
+
+.dfs-log-settings-form .description {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .dfs-log-col-ip {
+        display: none;
+    }
+}

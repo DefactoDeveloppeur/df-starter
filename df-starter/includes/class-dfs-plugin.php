@@ -20,6 +20,7 @@ final class DFS_Plugin
         'core/class-dfs-noindex-alert.php'         => 'DFS_Noindex_Alert',
         'core/class-dfs-notices-accordion.php'     => 'DFS_Notices_Accordion',
         'core/class-dfs-htaccess-cache.php'        => 'DFS_Htaccess_Cache',
+        'core/class-dfs-activity-log.php'          => 'DFS_Activity_Log',
         'core/class-dfs-assets.php'                => 'DFS_Assets',
         'admin/class-dfs-settings-page.php'        => 'DFS_Settings_Page',
         'admin/class-dfs-login-customizer.php'     => 'DFS_Login_Customizer',
@@ -27,6 +28,7 @@ final class DFS_Plugin
         'admin/class-dfs-capabilities-manager.php' => 'DFS_Capabilities_Manager',
         'admin/class-dfs-contact-widget.php'       => 'DFS_Contact_Widget',
         'admin/class-dfs-media-filters.php'        => 'DFS_Media_Filters',
+        'admin/class-dfs-activity-log-page.php'    => 'DFS_Activity_Log_Page',
     ];
 
     public static function instance(): self
