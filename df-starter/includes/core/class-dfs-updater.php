@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 
 class DFS_Updater
 {
-    const REMOTE_URL = 'https://www.studiodefacto.com/plugins/update.json';
+    const REMOTE_URL = 'https://www.studiodefacto.com/plugins/df_starter/update.json';
     const PLUGIN_SLUG = 'df-starter';
     const PLUGIN_FILE = 'df-starter.php';
 
