@@ -701,20 +701,25 @@ class DFS_Activity_Log
     public function on_login_failed($username, $error = null): void
     {
         $username = (string) $username;
-        $known    = $username !== '' && (username_exists($username) || (is_email($username) && email_exists($username)));
+        if ($username === '') {
+            return;
+        }
 
-        // Un identifiant inconnu est parfois un mot de passe tapé dans le
-        // mauvais champ : on ne le garde en clair que s'il ressemble à un
-        // identifiant.
-        $shown = $username;
-        if (!$known && (sanitize_user($username, true) !== $username || strlen($username) > 40)) {
-            $shown = mb_substr($username, 0, 2) . '•••';
+        // Seuls les échecs visant un compte existant sont journalisés : les
+        // identifiants inventés par les robots (« admin », « test »…) ne
+        // feraient que remplir la table sans intérêt pour la sécurité.
+        $user = get_user_by('login', $username);
+        if (!$user && is_email($username)) {
+            $user = get_user_by('email', $username);
+        }
+        if (!$user) {
+            return;
         }
 
         $code = ($error instanceof WP_Error) ? (string) $error->get_error_code() : '';
 
-        self::record(self::LOGIN_FAILED, crc32(strtolower($username)), [
-            'lg' => self::short($shown, 60),
+        self::record(self::LOGIN_FAILED, (int) $user->ID, [
+            'lg' => self::short($username, 60),
             'r'  => $code,
         ], 0);
     }
