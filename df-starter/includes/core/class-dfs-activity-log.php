@@ -32,9 +32,11 @@ class DFS_Activity_Log
     const OPTION_RETENTION  = 'dfs_activity_log_retention';
     const OPTION_DELETED    = 'dfs_activity_log_deleted_users';
     const CRON_HOOK         = 'dfs_activity_log_purge';
-    const DEFAULT_RETENTION = 90;
-    const RETENTION_CHOICES = [30, 60, 90, 180, 365];
-    const MAX_ROWS          = 100000;
+    /** Durées de conservation proposées, en jours (0 = illimité). */
+    const RETENTION_CHOICES = [365, 730, 1095, 0];
+    const DEFAULT_RETENTION = 365;
+    /** Garde-fou contre l'emballement (ex. attaque par force brute). */
+    const MAX_ROWS          = 1000000;
     const MERGE_WINDOW      = 900;
 
     // Connexions.
@@ -348,10 +350,20 @@ class DFS_Activity_Log
         return self::$installed;
     }
 
+    /** Durée de conservation en jours, 0 = illimitée. */
     public static function retention_days(): int
     {
         $days = (int) get_option(self::OPTION_RETENTION, self::DEFAULT_RETENTION);
         return in_array($days, self::RETENTION_CHOICES, true) ? $days : self::DEFAULT_RETENTION;
+    }
+
+    public static function retention_label(int $days): string
+    {
+        if ($days <= 0) {
+            return __('Illimitée', 'df-starter');
+        }
+        $years = (int) round($days / 365);
+        return sprintf(_n('%d an', '%d ans', $years, 'df-starter'), $years);
     }
 
     /**
@@ -578,13 +590,17 @@ class DFS_Activity_Log
             return;
         }
 
-        $table  = self::table();
-        $cutoff = time() - self::retention_days() * DAY_IN_SECONDS;
+        $table = self::table();
+        $days  = self::retention_days();
 
-        // Par lots pour ne pas verrouiller la table longtemps.
-        do {
-            $deleted = (int) $wpdb->query($wpdb->prepare("DELETE FROM `{$table}` WHERE t < %d LIMIT 5000", $cutoff));
-        } while ($deleted === 5000);
+        // Par lots pour ne pas verrouiller la table longtemps. Conservation
+        // illimitée : seul le plafond de lignes s'applique.
+        if ($days > 0) {
+            $cutoff = time() - $days * DAY_IN_SECONDS;
+            do {
+                $deleted = (int) $wpdb->query($wpdb->prepare("DELETE FROM `{$table}` WHERE t < %d LIMIT 5000", $cutoff));
+            } while ($deleted === 5000);
+        }
 
         $max = (int) apply_filters('dfs_activity_log_max_rows', self::MAX_ROWS);
         if ($max > 0) {

@@ -54,11 +54,11 @@ $filter_args = array_filter([
                 </span>
             </div>
             <div class="dfs-log-stat">
-                <span class="dfs-log-stat-value"><?php echo esc_html(sprintf(_n('%d jour', '%d jours', DFS_Activity_Log::retention_days(), 'df-starter'), DFS_Activity_Log::retention_days())); ?></span>
+                <span class="dfs-log-stat-value"><?php echo esc_html(DFS_Activity_Log::retention_label(DFS_Activity_Log::retention_days())); ?></span>
                 <span class="dfs-log-stat-label">
                     <?php echo $stats['oldest']
-                        ? esc_html(sprintf(__('de conservation · depuis le %s', 'df-starter'), wp_date(get_option('date_format'), $stats['oldest'])))
-                        : esc_html__('de conservation', 'df-starter'); ?>
+                        ? esc_html(sprintf(__('conservation · entrées depuis le %s', 'df-starter'), wp_date(get_option('date_format'), $stats['oldest'])))
+                        : esc_html__('conservation', 'df-starter'); ?>
                 </span>
             </div>
         </div>
@@ -216,14 +216,14 @@ $filter_args = array_filter([
                 <select id="dfs-log-retention" name="retention">
                     <?php foreach (DFS_Activity_Log::RETENTION_CHOICES as $days) : ?>
                         <option value="<?php echo (int) $days; ?>" <?php selected(DFS_Activity_Log::retention_days(), $days); ?>>
-                            <?php echo esc_html(sprintf(_n('%d jour', '%d jours', $days, 'df-starter'), $days)); ?>
+                            <?php echo esc_html(DFS_Activity_Log::retention_label($days)); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
                 <button type="submit" class="df_btn df_btn-secondary"><?php esc_html_e('Enregistrer', 'df-starter'); ?></button>
                 <p class="description">
                     <?php echo esc_html(sprintf(
-                        __('Purge automatique chaque jour, et au plus %s entrées conservées. Les actions répétées en moins de %d minutes sont regroupées.', 'df-starter'),
+                        __('Purge automatique chaque jour des entrées plus anciennes que la durée choisie. Garde-fou : au plus %s entrées conservées, même en illimité. Les actions répétées en moins de %d minutes sont regroupées.', 'df-starter'),
                         number_format_i18n((int) apply_filters('dfs_activity_log_max_rows', DFS_Activity_Log::MAX_ROWS)),
                         (int) (DFS_Activity_Log::MERGE_WINDOW / 60)
                     )); ?>
