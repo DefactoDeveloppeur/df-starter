@@ -34,7 +34,7 @@ class DFS_Activity_Log
     const CRON_HOOK         = 'dfs_activity_log_purge';
     /** Durées de conservation proposées, en jours (0 = illimité). */
     const RETENTION_CHOICES = [365, 730, 1095, 0];
-    const DEFAULT_RETENTION = 365;
+    const DEFAULT_RETENTION = 0;
     /** Garde-fou contre l'emballement (ex. attaque par force brute). */
     const MAX_ROWS          = 1000000;
     const MERGE_WINDOW      = 900;
